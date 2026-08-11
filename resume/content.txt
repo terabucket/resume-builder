@@ -1,45 +1,56 @@
 ## Summary
 
-Senior data platform engineer with over twelve years building distributed processing systems for grocery marketplace, live-streaming, and large-scale commerce environments where correctness and freshness both matter. Comfortable owning a pipeline from schema negotiation with upstream producers through job tuning, backfill strategy, and the on-call rotation that follows a bad deploy. Years of running consumer-facing systems under seasonal peaks and live-event surges have made throughput ceilings, late-arriving data, and reprocessing cost explicit design inputs rather than problems discovered in production. Invests steadily in the engineers nearby, guiding teams through functional refactors and streaming migrations while leaving behind review standards and testing habits that outlast individual projects.
+Senior data engineer with over eleven years building production data platforms across cybersecurity, telecommunications, healthcare, and virtual care, consistently owning systems from source capture through analyst-facing consumption. Trusted to make architecture calls under real constraints — regulated data, tenant isolation, cost ceilings, and around-the-clock operational dependence — and to defend those decisions in design review rather than defer them. Known for reducing operational drag on teams by replacing fragile manual processes with reviewed, reproducible infrastructure, and for mentoring analysts and junior engineers into genuine pipeline ownership. Approaches problems at the systems level, tracing failures back to schema, contract, and scheduling decisions instead of patching symptoms downstream.
 
 ## Exp1
 
-- Consolidated fragmented catalog ingestion into a typed **Scala** service using **Cats Effect** for resource-safe concurrency, standardizing **sbt** build configuration so new retailer integrations shipped without bespoke scaffolding.
-- Rebuilt store availability updates as **Apache Kafka** consumers with schema contracts enforced through **Avro**, reducing stale inventory records surfaced to customers during cart building and substitutions.
-- Modeled basket behavior aggregates as **Apache Spark** batch jobs writing partitioned **Delta Lake** tables, replacing nightly full rewrites that delayed recommendation refreshes past the morning shopping peak.
-- Exposed retail media campaign reporting through **http4s** endpoints with **Circe** codecs, giving brand partners consistent sponsored-product metrics instead of analyst-generated database extracts.
-- Tuned high-write order and substitution queries in **PostgreSQL** accessed via **Doobie**, adding covering indexes that cut slow-query alerts during peak delivery scheduling windows.
-- Containerized batch-assignment workers with **Docker**, deploying via **Helm** on **Kubernetes** with cluster resources codified in **Terraform** to make shopper fulfillment rollouts repeatable.
-- Instrumented delivery-timing jobs with **OpenTelemetry** spans and **Datadog** dashboards, letting on-call engineers pinpoint which upstream retailer feed stalled instead of replaying entire pipeline runs.
-- Established data contract review standards, enforcing **Scalafix** rules and **Scalafmt** formatting inside **GitHub Actions** so unsafe partial functions and silent schema drift surfaced before merge.
+- Engineered a **Kafka**-to-**Amazon Kinesis** bridge ingesting endpoint and identity telemetry, applying **Python** consumers with idempotent offset checkpointing that prevented duplicate detection events during broker failover.
+- Enriched detections in flight using **PySpark** structured streaming on **Amazon EMR** to join process events with threat intelligence and asset metadata, removing a lagging batch enrichment step.
+- Restructured enterprise-scale host telemetry into **Apache Iceberg** tables on **Amazon S3**, partitioned by tenant and event hour, letting threat hunters scan history without full-table scans.
+- Exposed curated detection history through **Amazon Athena** views over **Apache Parquet** files, replacing analyst ticket requests for ad hoc exports with self-directed threat hunting queries.
+- Codified streaming and lakehouse infrastructure in reusable **Terraform** modules covering **Amazon MSK**, **AWS Glue Data Catalog**, and **AWS IAM** roles, making regional environment rebuilds repeatable rather than hand-configured.
+- Profiled skewed **Apache Spark** joins over cloud workload signals, repartitioning by tenant key and compacting small **Apache Parquet** files, which stopped nightly detection aggregations from spilling to disk.
+- Established schema-contract reviews for **Apache Avro** event definitions in the **AWS Glue Data Catalog**, blocking breaking producer changes that previously broke downstream detection consumers without warning.
+- Surfaced analyst disposition trends by modeling alert feedback in **Amazon Redshift** with **SQL** window functions, giving detection engineers per-rule false-positive visibility they previously assembled manually.
 
 ## Exp2
 
-- Scaled real-time chat fanout for large live events using **Akka** actor supervision with **Akka Streams** backpressure, sustaining message delivery when concurrent viewer counts spiked unexpectedly.
-- Enriched AutoMod decisions through **Kafka Streams** topologies joining live chat events against channel history stored in **Apache Cassandra**, reducing repeat offenders slipping past human moderators.
-- Hardened subscription and Bits event handling with idempotency keys persisted in **Amazon DynamoDB**, backed by **Amazon SQS** retries that eliminated duplicate creator earnings entries during payout reconciliation.
-- Powered channel discovery ranking from viewer engagement features computed in **Apache Flink**, serving results through a **Scala** query layer that kept recommendations current as streams started and ended.
-- Consolidated Creator Dashboard data access behind a **GraphQL** schema served by **Caliban**, replacing chatty request patterns that slowed Stream Manager panel loads during heavy broadcast hours.
-- Verified streaming aggregation correctness using property-based tests in **ScalaCheck** alongside **ScalaTest** suites, exposing windowing defects on late-arriving chat events before major community events.
-- Directed incident response during live-event degradations, authoring **Prometheus** alert rules and **Grafana** dashboards with **PagerDuty** routing that shortened detection of chat backlog buildup.
-- Mentored engineers migrating blocking **Java** moderation code into referentially transparent **Scala** effects, running pairing sessions that left the codebase approachable for newcomers unfamiliar with functional patterns.
+- Replaced nightly full-table pulls of billing and subscriber records with **AWS Glue** change-data-capture jobs reading **PostgreSQL** logs, shrinking the load window that delayed morning reporting.
+- Orchestrated cross-domain ELT with **Apache Airflow** DAGs and custom **Python** operators sequencing network performance, device activity, and support-case loads, replacing chained cron jobs whose failures went unnoticed.
+- Modeled usage, billing, and SLA data as incremental **dbt** models in **Snowflake**, giving finance and network operations one reconciled definition of subscriber activity instead of competing extracts.
+- Enforced load-time validation with **Great Expectations** suites against **SQL** staging tables, catching missing billing events and null service identifiers before they reached AutoPay and usage reports.
+- Published governed **Amazon QuickSight** datasets sourced from **Snowflake** marts, ending the weekly spreadsheet exports that network operations analysts had maintained by hand for SLA reviews.
+- Rewrote cross-join-heavy **SQL** aggregations into clustered, incrementally materialized tables in **Snowflake**, cutting the daily network-performance refresh from an overnight job to a morning-ready one.
+- Mentored reporting analysts into pipeline ownership through paired **Apache Airflow** DAG reviews and **SQL** review standards, spreading maintenance knowledge beyond the engineers who originally built ingestion.
+- Consolidated consumer wireless and business fiber datasets into a shared **Amazon S3** raw zone loaded by **Python** ingestion jobs, ending duplicate per-team extracts from operational systems.
 
 ## Exp3
 
-- Developed seller catalog ingestion handlers in **Scala** parsing bulk feeds staged in **Amazon S3**, applying attribute updates to **MySQL** without blocking upstream publishing schedules.
-- Implemented near-real-time risk scoring on marketplace orders with **Amazon Kinesis** streams consumed by **Scala** workers, flagging suspicious seller activity earlier in the order lifecycle.
-- Reconciled returns and refund exceptions through **Apache Spark** jobs reading fulfillment history from **Apache Hive**, orchestrated by **Jenkins** so unresolved cases reached customer service teams daily.
-- Centralized delivery-promise calculation in a **Scala** service reading fulfillment capacity from **Amazon Aurora**, replacing divergent estimates that checkout and product detail pages computed independently.
-- Coordinated release readiness with fulfillment and customer service partners, expanding **ScalaTest** and **Testcontainers** regression coverage across returns paths before high-volume holiday order periods.
+- Parsed HL7 and FHIR-style messages with event-driven **AWS Lambda** functions written in **Python**, routing lab results and orders into practice systems without the nightly interface backlog.
+- Buffered inbound interface traffic in **Amazon SQS** queues with dead-letter replay driven by **Python** tooling, ensuring provider orders survived downstream EHR outages instead of silently dropping.
+- Built a denial-management mart in **Amazon Aurora PostgreSQL**, using **SQL** cohort queries over claims and payment postings so billing staff could target high-value denial reasons first.
+- Hardened PHI handling by provisioning **AWS KMS** encryption keys and **AWS Secrets Manager** credentials through **Terraform**, replacing console-configured access that complicated HIPAA audit evidence.
+- Instrumented interface health with **Amazon CloudWatch** alarms on message latency and error rates, paging support through **Amazon SNS** before practices reported missing lab results.
+
+## Exp4
+
+- Collected device and eligibility data from partner APIs with **Python** extractors, normalizing payloads into **Amazon S3** so member health metrics loaded without vendor-specific one-off scripts.
+- Migrated visit and eligibility reporting off overloaded **MySQL** replicas into an **Amazon Redshift** warehouse, letting operations query visit history without competing with production transaction traffic.
+- Packaged transformation jobs as **Docker** images deployed to **Amazon ECS**, retiring hand-configured **Amazon EC2** cron hosts whose drifting library versions caused unpredictable overnight failures.
+- Guarded transformation logic with **pytest** suites executed on **Jenkins** builds, catching provider-matching and eligibility mapping regressions before they reached member-facing visit reporting.
+- Rebuilt historical visit-summary datasets after upstream schema changes, writing idempotent **Python** backfills with **SQL** merge logic that restored care-plan history without duplicating member records.
+- Partnered with clinical operations to define visit-funnel metrics, prototyping cohort analyses in **Pandas** before promoting stable definitions into scheduled **SQL** reporting jobs teams could trust.
 
 ## Skills
 
-**Programming Languages:** Scala, Java, SQL, Python, Bash
-**Frameworks & Libraries:** Akka, Akka Streams, Cats Effect, FS2, ZIO, http4s, Play Framework, Circe, Doobie, Slick, Caliban, GraphQL, Apache Spark, Spark Structured Streaming, Apache Flink, Kafka Streams, Avro, Protocol Buffers, gRPC
-**Build & Package Tools:** sbt, Mill, Maven, Gradle, Coursier
-**Databases:** PostgreSQL, MySQL, Amazon Aurora, Amazon DynamoDB, Apache Cassandra, Apache Hive, Delta Lake, Redis, Elasticsearch
-**Cloud Platforms:** AWS, Amazon EC2, Amazon S3, Amazon EMR, Amazon Kinesis, Amazon SQS, Amazon SNS, AWS Glue, Amazon EKS, Amazon Athena
-**Infrastructure & Containers:** Docker, Kubernetes, Helm, Terraform, Apache Kafka, Apache Airflow, Apache ZooKeeper, NGINX
-**CI/CD & DevOps:** Jenkins, GitHub Actions, Spinnaker, Argo CD, Git
-**Testing & Code Quality:** ScalaTest, Specs2, ScalaCheck, MUnit, Testcontainers, WireMock, Gatling, Scalafmt, Scalafix, WartRemover, SonarQube
-**Monitoring & Observability:** Datadog, Prometheus, Grafana, OpenTelemetry, Kamon, Splunk, Amazon CloudWatch, Sentry, PagerDuty
+**Programming Languages:** Python, SQL, PL/pgSQL, Bash, Scala, HCL
+
+**Big Data and Streaming:** Apache Spark, PySpark, Apache Kafka, Amazon MSK, Amazon Kinesis Data Streams, Amazon Kinesis Data Firehose, Amazon EMR, Apache Parquet, Apache Avro, Apache Iceberg
+
+**Databases and Data Warehouses:** Amazon Redshift, Redshift Spectrum, Snowflake, PostgreSQL, Amazon Aurora PostgreSQL, MySQL, Amazon DynamoDB, Amazon Athena
+
+**Data Orchestration and Transformation:** Apache Airflow, dbt, AWS Glue, AWS Glue Data Catalog, AWS Step Functions, AWS Lambda, Pandas, NumPy, SQLAlchemy, Great Expectations
+
+**Cloud Platforms:** Amazon S3, Amazon EC2, Amazon ECS, Amazon SQS, Amazon SNS, AWS IAM, AWS KMS, AWS Secrets Manager, Amazon VPC
+
+**DevOps and Analytics:** Terraform, AWS CloudFormation, Docker, Kubernetes, Jenkins, GitHub Actions, Git, pytest, Amazon CloudWatch, Amazon QuickSight
